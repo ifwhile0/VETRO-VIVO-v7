@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Vetro Vivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #004684;
+            --secondary: #00bcd4;
+            --bg: #f4f9ff;
+            --white: #ffffff;
+            --danger: #ff5252;
+            --success: #28a745;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg); color: #333; overflow-x: hidden; }
+
+        /* Navbar */
+        .navbar { 
+            padding: 20px 0; background: white; border-bottom: 1px solid rgba(0, 70, 132, 0.1); 
+            position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .logo span { color: var(--secondary); }
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--secondary); }
+
+        /* Carrinho Lateral (Drawer) */
+        #carrinho-lateral {
+            position: fixed; right: -350px; top: 0; width: 340px; height: 100%;
+            background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 1000; transition: 0.4s; padding: 25px;
+            display: flex; flex-direction: column;
+        }
+        #carrinho-lateral.active { right: 0; }
+        .carrinho-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .btn-close { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #666; }
+        
+        .carrinho-itens { flex-grow: 1; overflow-y: auto; margin: 20px 0; }
+        .item-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.9rem; border-bottom: 1px dashed #eee; padding-bottom: 8px; }
+        .btn-remover { color: var(--danger); cursor: pointer; border: none; background: none; font-weight: bold; margin-left: 8px; }
+        
+        .carrinho-footer { border-top: 1px solid #eee; padding-top: 15px; }
+        .total-box { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; margin-bottom: 15px; color: var(--primary); }
+        .btn-checkout { background: var(--success); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.3s; font-size: 1rem; }
+        .btn-checkout:hover { background: #218838; }
+
+        /* Header e Filtros */
+        .page-header { padding: 50px 0 30px; text-align: center; }
+        .page-header h1 { color: var(--primary); margin-bottom: 20px; font-size: 2.2rem; }
+        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 40px; flex-wrap: wrap; align-items: center; }
+        
+        .filter-btn { 
+            padding: 10px 22px; border-radius: 50px; border: 2px solid var(--primary);
+            background: white; color: var(--primary); cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; }
+
+        /* Estilização exclusiva do Botão do Carrinho nos Filtros */
+        .cart-open-btn {
+            padding: 10px 22px; border-radius: 50px; border: 2px solid var(--secondary);
+            background: var(--secondary); color: white; cursor: pointer; font-weight: 600; transition: 0.3s;
+        }
+        .cart-open-btn:hover { background: #00acc1; border-color: #00acc1; transform: scale(1.05); }
+
+        /* Grade de Produtos */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        
+        .product-card { 
+            background: white; border-radius: 20px; padding: 20px; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.4s; border: 1px solid transparent;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--secondary); }
+        .product-img img { max-width: 100%; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
+        .product-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+        .product-card h3 { font-size: 0.95rem; color: var(--primary); height: 40px; display: flex; align-items: center; justify-content: center; }
+        .price { color: var(--secondary); font-weight: 700; font-size: 1.1rem; display: block; margin: 10px 0; }
+        
+        .btn-buy { 
+            display: block; width: 100%; padding: 10px; background: var(--primary); color: white; 
+            border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn-buy:hover { background: #003360; }
+
+        footer { text-align: center; padding: 50px; color: #888; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Vetro<span>Vivo</span></a>
+            <ul class="nav-links">
+                <li><a href="../tela_inicial/index.html">Início</a></li>
+                <li><a href="../selecao_projeto/projeto.html">Orçamento</a></li>
+                <li><a href="../manutenção/manutencao.html">Manutenção</a></li>
+                <li><a href="../tela_perfil/perfil.html" class="perfil-btn">Perfil</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>Nosso Catálogo</h1>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="peixes">Peixes</button>
+                <button class="filter-btn" data-filter="aquarios">Aquários</button>
+                <button class="filter-btn" data-filter="filtros">Filtros</button>
+                <button class="filter-btn" data-filter="luminarias">Luminárias</button>
+                <button class="cart-open-btn" onclick="toggleCarrinho()">🛒 Ver Carrinho</button>
+            </div>
+        </div>
+
+        <div id="carrinho-lateral">
+            <div class="carrinho-header">
+                <h2>Seu Carrinho</h2>
+                <button class="btn-close" onclick="toggleCarrinho()">×</button>
+            </div>
+            
+            <div id="lista-itens" class="carrinho-itens"></div>
+
+            <div class="carrinho-footer">
+                <div class="total-box">
+                    <span>Total:</span>
+                    <span id="total-cart">R$ 0,00</span>
+                </div>
+                <button onclick="irParaPagamento()" class="btn-checkout">Finalizar Compra</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="products-grid" id="mainGrid"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Vetro Vivo - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        // Inicializa o plugin apontando para o servidor oficial de assets
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+</body>
+</html>

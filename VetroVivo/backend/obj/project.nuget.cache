@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "dgSpecHash": "+rlKHS/BTq0=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Eskimoz\\Desktop\\VetroVivo\\backend\\VetroVivo.Backend.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\dapper\\2.0.123\\dapper.2.0.123.nupkg.sha512",
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\6.0.0\\microsoft.extensions.logging.abstractions.6.0.0.nupkg.sha512",
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\npgsql\\7.0.6\\npgsql.7.0.6.nupkg.sha512",
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\microsoft.netcore.app.ref\\7.0.20\\microsoft.netcore.app.ref.7.0.20.nupkg.sha512",
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\7.0.20\\microsoft.windowsdesktop.app.ref.7.0.20.nupkg.sha512",
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\7.0.20\\microsoft.aspnetcore.app.ref.7.0.20.nupkg.sha512",
+    "C:\\Users\\Eskimoz\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\7.0.20\\microsoft.netcore.app.host.win-x64.7.0.20.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Npgsql' 7.0.6 has a known high severity vulnerability, https://github.com/advisories/GHSA-x9vc-6hfv-hg8c",
+      "projectPath": "C:\\Users\\Eskimoz\\Desktop\\VetroVivo\\backend\\VetroVivo.Backend.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\Eskimoz\\Desktop\\VetroVivo\\backend\\VetroVivo.Backend.csproj",
+      "libraryId": "Npgsql",
+      "targetGraphs": [
+        "net7.0"
+      ]
+    }
+  ]
+}
